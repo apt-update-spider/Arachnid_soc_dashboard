@@ -1,0 +1,8 @@
+services:
+  nginx:
+    ports:
+      # private SOC port: bound to the server's loopback only (reach it with: ssh -N -L 8081:127.0.0.1:8081 user@server)
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - ./soc:/usr/share/nginx/soc:ro
+      - ./conf/nginx/.htpasswd:/etc/nginx/.htpasswd:ro

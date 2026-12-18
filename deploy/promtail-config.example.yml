@@ -1,0 +1,24 @@
+# EXAMPLE ONLY, not tested against a live stack. Adjust paths to your host.
+# The dashboard queries these label sets in Loki, so the labels must match exactly:
+#   {service="nginx"}                                    nginx access log (format "arachnid", see nginx-soc.conf)
+#   {job="ctfd_files", filename=~".*logins.log"}         CTFd's logins.log
+#   {job="ctfd_files", filename=~".*submissions.log"}    CTFd's submissions.log
+server:
+  http_listen_port: 9080
+positions:
+  filename: /tmp/positions.yaml
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+scrape_configs:
+  - job_name: nginx
+    static_configs:
+      - targets: [localhost]
+        labels:
+          service: nginx
+          __path__: /var/log/nginx/access.log
+  - job_name: ctfd_files
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: ctfd_files
+          __path__: /path/to/CTFd/logs/*.log   # logins.log, submissions.log, registrations.log, ...

@@ -1,0 +1,7 @@
+# never commit the SOC login file or real configs
+.htpasswd
+conf/
+*.pem
+*.key
+.env
+.env.*
